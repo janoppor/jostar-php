@@ -1,0 +1,21 @@
+{
+    "name": "janoppor/jostar-php",
+    "description": "Yet another minimal PHP Framework",
+    "type": "project",
+    "version": "0.1.0",
+    "license": "MIT",
+    "authors": [
+        {
+            "name": "Jan Oppor",
+            "email": "oppor@jostar.de"
+        }
+    ],
+    "require": {
+        "php": ">=8.0"
+    },
+    "autoload": {
+        "psr-4": {
+            "Jostar\\Php\\": "src/"
+        }
+    }
+}
