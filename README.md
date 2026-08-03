@@ -59,7 +59,27 @@ Verfügbare statische Methoden: `all()`, `find($id)`, `first()`, `insert(array)`
 Liegen in `views/<name>.php`. Aufruf: `view('ordner/datei', ['key' => $val])` – Variablen stehen direkt im Template zur Verfügung. Kein Templating-System, reines PHP. Inline-HTML mit `<?= htmlspecialchars($var) ?>`.
 
 ## Config
+Beim Aufruf von `App::init($path)` wird eine optionale `.env` aus dem
+Projektverzeichnis geladen. Bereits gesetzte Server- oder Container-Variablen
+werden dabei nicht überschrieben. Die Werte stehen unter anderem über
+`getenv()` zur Verfügung.
+
+```dotenv
+APP_ENV=local
+API_KEY=einen-langen-zufaelligen-schluessel
+```
+
+Eine `.env` sollte nicht versioniert werden. Stattdessen kann eine
+`.env.example` ohne geheime Werte als Vorlage dienen.
+
 `config.php` gibt ein Array zurück. Zugriff: `Config::get('schluessel', 'default')`.
+
+```php
+return [
+    'app_env' => getenv('APP_ENV') ?: 'production',
+    'api_key' => getenv('API_KEY') ?: null,
+];
+```
 
 ## Middleware
 Klasse in `classes/Middleware/`. Methode `handle(Request $request, callable $next)`. Entweder `redirect(...)` oder `return $next($request)`.

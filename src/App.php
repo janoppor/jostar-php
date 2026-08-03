@@ -2,6 +2,8 @@
 
 namespace Jostar\Php; 
 
+use Dotenv\Dotenv;
+
 class App {
     public static $path;
     public static $module;
@@ -10,6 +12,7 @@ class App {
 
     public static function init($path) {
         self::$path = $path;
+        Dotenv::createUnsafeImmutable($path)->safeLoad();
         require __DIR__ .'/helper.php';
     }
 
